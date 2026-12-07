@@ -3,10 +3,86 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OMODAPFX</title>
+  <title>OMODAPFX | Forex Trader</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Inter", sans-serif;
+      background: #0A0F1C;
+      color: #E8ECF4;
+      line-height: 1.6;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 6%;
+      border-bottom: 1px solid #1C2438;
+    }
+    .logo { font-weight: 800; font-size: 22px; letter-spacing: 1px; }
+    .logo span { color: #F5B841; }
+    nav a { color: #9AA4BA; text-decoration: none; margin-left: 20px; font-size: 15px; }
+    nav a:hover { color: #F5B841; }
+
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 6%;
+      background: radial-gradient(circle at 80% 20%, #1A2440 0%, #0A0F1C 60%);
+    }
+    .tag {
+      color: #F5B841;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(40px, 8vw, 80px); font-weight: 800; line-height: 1.05; }
+    .hero h1 span { color: #F5B841; }
+    .hero p { color: #9AA4BA; font-size: 18px; max-width: 520px; margin: 20px 0 36px; }
+
+    .buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .btn-gold { background: #F5B841; color: #0A0F1C; }
+    .btn-gold:hover { background: #FFCB5C; transform: translateY(-2px); }
+    .btn-outline { border: 1px solid #2A3550; color: #E8ECF4; }
+    .btn-outline:hover { border-color: #F5B841; color: #F5B841; }
+
+    @media (max-width: 600px) {
+      nav .links { display: none; }
+    }
+  </style>
 </head>
 <body>
-  <h1>OMODAPFX</h1>
-  <p>Forex trader. Building something big.</p>
+
+  <nav>
+    <div class="logo">OMODAP<span>FX</span></div>
+    <div class="links">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Mentorship</a>
+      <a href="#">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <p class="tag">FOREX TRADER & MENTOR</p>
+    <h1>Trade with <span>discipline.</span><br>Grow with purpose.</h1>
+    <p>Price action, risk management, and real market lessons. Learn how I read the charts and level up your trading.</p>
+    <div class="buttons">
+      <a href="#" class="btn btn-gold">Join my Telegram</a>
+      <a href="#" class="btn btn-outline">Mentorship</a>
+    </div>
+  </section>
+
 </body>
 </html>
