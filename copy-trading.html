@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f7f3">
+<title>Copy Trading & Account Management — OMODAPFX</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--ink:#111923;--gold:#b58a3b;--gold2:#e4c887;--blue:#416b91;--paper:#faf9f6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100svh}
+#market{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.4}
+.wash{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 80% 20%,rgba(228,200,135,.12),transparent 46%),linear-gradient(180deg,rgba(250,249,246,.86) 0%,rgba(250,249,246,.7) 100%)}
+.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+.shell{position:relative;z-index:3;min-height:100svh;max-width:1200px;margin:auto;padding:30px clamp(22px,6vw,88px) 22px;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;animation:drop .8s both}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.mark{width:42px;height:42px;border:1px solid rgba(181,138,59,.65);border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#f1e8d4);box-shadow:0 6px 22px #b58a3b1c;color:#9d762f;font:800 18px Manrope,sans-serif;letter-spacing:-2px}
+.brand-name{font:800 17px Manrope,sans-serif;letter-spacing:.13em}.brand-name span{color:var(--gold)}
+.back{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4a5560;text-decoration:none;padding:11px 16px;border:1px solid #d8c9a9;border-radius:7px;background:#ffffffa6;backdrop-filter:blur(10px);transition:background .25s}
+.back:hover{background:#fff}
+main{flex:1;padding:8vh 0 6vh}
+.eyebrow{display:flex;align-items:center;gap:12px;color:#997332;font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;margin-bottom:20px;animation:rise .8s .12s both}
+.eyebrow:before{content:"";width:32px;height:1px;background:var(--gold)}
+h1{font:800 clamp(38px,6vw,72px)/1 Manrope,sans-serif;letter-spacing:-.06em;margin:0 0 18px;animation:rise .9s .22s both}
+h1 .gold{color:var(--gold)}
+.intro{max-width:460px;color:#65707a;font-size:clamp(14px,1.4vw,16px);line-height:1.8;margin:0 0 42px;animation:rise .9s .34s both}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{position:relative;display:flex;align-items:center;gap:18px;padding:22px 22px;border:1px solid #e2d6bc;border-radius:12px;background:#ffffffb8;backdrop-filter:blur(10px);text-decoration:none;color:inherit;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s;animation:rise .8s both}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--gold),var(--gold2));transform:scaleY(0);transform-origin:bottom;transition:transform .35s}
+.card:hover{transform:translateY(-4px);border-color:#cfb57d;box-shadow:0 16px 34px #a77e3922}
+.card:hover:before{transform:scaleY(1)}
+.num{font:800 13px Manrope,sans-serif;color:#a17b39;min-width:24px}
+.card h3{font:700 16px Manrope,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.card p{margin:0;font-size:13px;color:#727b83;line-height:1.5}
+.card .go{margin-left:auto;font-size:18px;color:var(--gold);transition:transform .3s}
+.card:hover .go{transform:translate(3px,-3px)}
+.card.tg .num,.card.tg .go{color:#2b83b8}
+.card.tg:before{background:linear-gradient(180deg,#2b83b8,#7cc0e6)}
+footer{padding-top:16px;border-top:1px solid #dedbd3;color:#8a8d8e;font-size:9px;letter-spacing:.08em;line-height:1.6;animation:rise .8s .9s both}
+.telegram{position:fixed;z-index:5;right:25px;bottom:40px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#2b83b8;color:#fff;text-decoration:none;box-shadow:0 9px 26px #236b9845;transition:transform .25s;animation:floatin .8s 1s both}
+.telegram:hover{transform:translateY(-4px) scale(1.04)}
+.telegram svg{width:24px;height:24px;fill:currentColor}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes drop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floatin{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){
+ .shell{padding:22px 22px 16px}.mark{width:38px;height:38px}.brand-name{font-size:14px}.back{font-size:10px;padding:9px 12px}
+ main{padding:6vh 0 4vh}.grid{grid-template-columns:1fr;gap:10px}.card{padding:18px}
+ .telegram{right:17px;bottom:24px;width:50px;height:50px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+
+.links{display:grid;gap:14px;max-width:520px}
+.big{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:12px;text-decoration:none;color:#fff;font:700 17px Manrope,sans-serif;transition:transform .3s,box-shadow .3s;animation:rise .8s both}
+.big:hover{transform:translateY(-4px)}
+.big svg{width:30px;height:30px;fill:currentColor;flex-shrink:0}
+.big small{display:block;font:500 12.5px 'DM Sans',sans-serif;opacity:.85;margin-top:2px}
+.big .go{margin-left:auto;font-size:20px}
+.wa{background:linear-gradient(115deg,#128C7E,#25D366);box-shadow:0 12px 28px #128c7e35}
+.tgb{background:linear-gradient(115deg,#1f6fa3,#2b9fd9);box-shadow:0 12px 28px #236b9840}
+.perks{list-style:none;padding:0;margin:0 0 34px;max-width:520px;animation:rise .9s .4s both}
+.perks li{padding:14px 0;border-top:1px solid #e2dccd;font-size:14.5px;color:#38434c;display:flex;gap:12px}
+.perks li b{color:#a17b39;font-family:Manrope,sans-serif}
+
+.ct{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:-18px 0 34px;animation:rise .9s .44s both}
+.chips span{padding:8px 13px;border:1px solid #d9c79f;border-radius:999px;background:#ffffffb8;font-size:12px;font-weight:700;color:#5a4a28}
+.split{position:relative;width:min(300px,70vw);aspect-ratio:1;margin:auto;animation:rise 1s .3s both}
+.split svg{width:100%;height:100%;transform:rotate(-90deg)}
+.split circle{fill:none;stroke-width:16}
+.split .track{stroke:#ece4d1}
+.split .you{stroke:url(#gg);stroke-dasharray:0 100;animation:you 1.8s .8s cubic-bezier(.2,.8,.2,1) forwards;stroke-linecap:round}
+.split .me{stroke:#416b91;stroke-dasharray:0 100;stroke-dashoffset:-60;animation:me 1.4s 2.2s cubic-bezier(.2,.8,.2,1) forwards;stroke-linecap:round}
+.split .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.split .mid b{display:block;font:800 clamp(36px,6vw,48px)/1 Manrope,sans-serif;letter-spacing:-.04em}
+.split .mid small{font-size:11px;font-weight:700;letter-spacing:.2em;color:#8a6a2a;text-transform:uppercase}
+.legend{display:flex;justify-content:center;gap:18px;margin-top:14px;font-size:13px;font-weight:700}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:11px;height:11px;border-radius:3px;display:block}
+h2{font:800 clamp(22px,3vw,28px) Manrope,sans-serif;letter-spacing:-.04em;margin:56px 0 18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.st{position:relative;padding:22px;border:1px solid #e2d6bc;border-radius:12px;background:#ffffffb8;backdrop-filter:blur(10px);animation:rise .8s both;overflow:hidden}
+.st .n{font:800 32px Manrope,sans-serif;color:#ead9b0;position:absolute;right:16px;top:10px}
+.st b{display:block;font:800 16px Manrope,sans-serif;margin-bottom:6px;padding-right:34px}
+.st span{font-size:13.5px;color:#68737c;line-height:1.6}
+.events{display:flex;flex-wrap:wrap;gap:8px}
+.events span{padding:10px 14px;border-radius:10px;background:#13233f;color:#fff;font:700 13px Manrope,sans-serif;animation:rise .8s both}
+.events span em{font-style:normal;color:var(--gold2);margin-left:6px;font-weight:600;font-size:11px}
+.note{margin-top:40px;padding:18px 20px;border-left:3px solid var(--gold);background:#fff8e8;border-radius:0 10px 10px 0;font-size:13px;color:#6b5a35;line-height:1.7;max-width:720px}
+.cta{margin-top:40px;max-width:520px}
+@keyframes you{to{stroke-dasharray:60 100}}
+@keyframes me{to{stroke-dasharray:40 100}}
+@media(max-width:800px){.ct{grid-template-columns:1fr;gap:20px}.split{order:-1;width:210px}}
+</style>
+</head>
+<body>
+<canvas id="market" aria-hidden="true"></canvas><div class="wash"></div><div class="grain"></div>
+<div class="shell">
+<header>
+ <a class="brand" href="index.html" aria-label="OMODAPFX home"><div class="mark">O.</div><div class="brand-name">OMODAP<span>FX</span></div></a>
+ <a class="back" href="services.html">← Services</a>
+</header>
+<main>
+ <div class="ct">
+  <div>
+   <div class="eyebrow">Copy Trading / Account Management</div>
+   <h1>We trade the news. <span class="gold">You share the profit.</span></h1>
+   <p class="intro">Account management focused on XAU/USD fundamental trading. We trade gold around major news events, and after each event, profits are shared 60/40.</p>
+   <div class="chips"><span>🥇 XAU/USD only</span><span>📰 News & fundamentals</span><span>🤝 60/40 profit share</span></div>
+  </div>
+  <div>
+   <div class="split">
+    <svg viewBox="0 0 42 42"><defs><linearGradient id="gg"><stop offset="0" stop-color="#9d762f"/><stop offset="1" stop-color="#e4c887"/></linearGradient></defs>
+     <circle class="track" cx="21" cy="21" r="15.9155"/><circle class="you" cx="21" cy="21" r="15.9155" pathLength="100"/><circle class="me" cx="21" cy="21" r="15.9155" pathLength="100"/></svg>
+    <div class="mid"><div><b>60/40</b><small>Profit share</small></div></div>
+   </div>
+   <div class="legend"><span><i style="background:#c9a24a"></i>60% You</span><span><i style="background:#416b91"></i>40% OMODAPFX</span></div>
+  </div>
+ </div>
+
+ <h2>How it works</h2>
+ <div class="steps">
+  <div class="st" style="animation-delay:.5s"><span class="n">01</span><b>Message me on Telegram</b><span>Tell me you want account management and we'll go through the details.</span></div>
+  <div class="st" style="animation-delay:.6s"><span class="n">02</span><b>Connect your account</b><span>Your account is set up for copy trading or management.</span></div>
+  <div class="st" style="animation-delay:.7s"><span class="n">03</span><b>We trade the news</b><span>XAU/USD positions are taken around major fundamental events.</span></div>
+  <div class="st" style="animation-delay:.8s"><span class="n">04</span><b>Share the profit</b><span>After the event, profit is split: 60% to you, 40% to OMODAPFX.</span></div>
+ </div>
+
+ <h2>Events we trade</h2>
+ <div class="events">
+  <span style="animation-delay:.5s">NFP<em>Jobs report</em></span>
+  <span style="animation-delay:.58s">CPI<em>Inflation</em></span>
+  <span style="animation-delay:.66s">FOMC<em>Fed rates</em></span>
+  <span style="animation-delay:.74s">PPI<em>Producer prices</em></span>
+  <span style="animation-delay:.82s">GDP<em>Growth</em></span>
+ </div>
+
+ <div class="cta"><a class="big tgb" href="https://t.me/+GdxA-3C0K4Y1MjU0" target="_blank" rel="noopener" style="animation-delay:.9s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 3.3a1.5 1.5 0 0 0-1.55-.25L2.8 9.7c-1.2.47-1.18 2.17.03 2.6l4.4 1.55 1.68 5.16c.38 1.17 1.9 1.42 2.62.43l2.5-3.43 4.45 3.28c.96.7 2.32.18 2.57-1l2.8-13.5a1.5 1.5 0 0 0-.15-1.49ZM9.1 13.1l8.65-6.02-6.9 7.45-.35 3.1-1.4-4.53Z"/></svg><div>Start account management<small>Message me on Telegram</small></div><span class="go">↗</span></a></div>
+
+ <p class="note">⚠️ News trading is fast and highly volatile. Profit is shared only when there is profit, and losses are possible. Only use money you can afford to risk.</p>
+</main>
+<footer>© <span id="year"></span> OMODAPFX · Risk Warning: Forex trading involves substantial risk and may not be suitable for every investor. Past performance does not guarantee future results.</footer>
+</div>
+<a class="telegram" href="https://t.me/+GdxA-3C0K4Y1MjU0" target="_blank" rel="noopener" aria-label="Join OMODAPFX on Telegram">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 3.3a1.5 1.5 0 0 0-1.55-.25L2.8 9.7c-1.2.47-1.18 2.17.03 2.6l4.4 1.55 1.68 5.16c.38 1.17 1.9 1.42 2.62.43l2.5-3.43 4.45 3.28c.96.7 2.32.18 2.57-1l2.8-13.5a1.5 1.5 0 0 0-.15-1.49ZM9.1 13.1l8.65-6.02-6.9 7.45-.35 3.1-1.4-4.53Z"/></svg>
+</a>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const canvas=document.getElementById('market'),ctx=canvas.getContext('2d');
+let w,h,dpr,candles=[],offset=0,price=0;
+const step=15;
+function resize(){
+ dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;
+ canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';
+ ctx.setTransform(dpr,0,0,dpr,0,0);makeCandles();
+}
+function makeCandles(){
+ const count=Math.ceil(w/step)+12;price=h*.53;candles=[];
+ for(let i=0;i<count;i++)candles.push(nextCandle());
+}
+function nextCandle(){
+ const open=price;
+ const drift=(Math.random()-.485)*Math.max(9,h*.035);
+ price=Math.max(h*.16,Math.min(h*.86,price+drift));
+ const close=price,wick=9+Math.random()*Math.max(10,h*.025);
+ return {open,close,high:Math.min(open,close)-wick,low:Math.max(open,close)+wick};
+}
+function draw(){
+ ctx.clearRect(0,0,w,h);
+ ctx.strokeStyle='rgba(65,107,145,.15)';ctx.lineWidth=1;
+ for(let y=40;y<h;y+=58){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ for(let x=0;x<w+step;x+=75){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
+ ctx.save();ctx.translate(-offset,0);
+ candles.forEach((c,i)=>{
+  const x=i*step+4,up=c.close<c.open;
+  const color=up?'rgba(49,111,153,.88)':'rgba(181,138,59,.92)';
+  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.moveTo(x+4,c.high);ctx.lineTo(x+4,c.low);ctx.stroke();
+  const top=Math.min(c.open,c.close),body=Math.max(3,Math.abs(c.close-c.open));
+  ctx.fillRect(x,top,8,body);
+ });
+ ctx.restore();
+ offset+=.42;
+ if(offset>=step){offset-=step;candles.shift();candles.push(nextCandle())}
+ requestAnimationFrame(draw);
+}
+window.addEventListener('resize',resize);resize();draw();
+</script>
+</body>
+</html>
